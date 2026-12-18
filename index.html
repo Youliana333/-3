@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Nouvel An en français 🎄</title>
+  <style>
+    :root {
+      --red: #d62828;
+      --green: #1b7f3b;
+      --gold: #f4b942;
+      --cream: #fff8e7;
+      --dark: #0b1d2a;
+      --card: rgba(255, 255, 255, 0.95);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--dark);
+      background: radial-gradient(circle at top, #184e68 0%, #0b1d2a 70%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Снег */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    /* Гирлянда сверху */
+    .garland {
+      position: relative;
+      z-index: 2;
+      height: 26px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 6px;
+    }
+    .bulb {
+      width: 14px;
+      height: 18px;
+      border-radius: 50%;
+      animation: blink 1.6s infinite alternate;
+      box-shadow: 0 0 10px currentColor;
+    }
+    .bulb:nth-child(3n) { background: #ff4d4d; color: #ff4d4d; animation-delay: .2s; }
+    .bulb:nth-child(3n+1) { background: #ffd166; color: #ffd166; animation-delay: .5s; }
+    .bulb:nth-child(3n+2) { background: #06d6a0; color: #06d6a0; animation-delay: .8s; }
+    @keyframes blink { from { opacity: .45; } to { opacity: 1; } }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    header.top {
+      background: linear-gradient(135deg, var(--red), #9d0208);
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.35);
+      border: 2px solid var(--gold);
+    }
+    header.top h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: .5px;
+    }
+    .header-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: bold;
+      font-size: .95rem;
+    }
+    .badge {
+      background: var(--gold);
+      color: #3a2200;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,.25);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06d6a0, #ffd166);
+      transition: width .35s ease;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 18px;
+      box-shadow: 0 14px 32px rgba(0,0,0,.4);
+      border: 3px solid var(--gold);
+    }
+
+    h2 { margin-top: 0; color: var(--red); }
+    .hint-text { color: #444; font-size: .98rem; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--green); }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: transform .12s ease, filter .15s ease;
+      font-family: inherit;
+    }
+    button:active { transform: scale(.97); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1b7f3b, #0f5e2a);
+      color: #fff;
+      box-shadow: 0 4px 0 #0a3f1c;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f4b942, #d98e04);
+      color: #2b1a00;
+      box-shadow: 0 4px 0 #9c6600;
+    }
+
+    .btn-skip {
+      background: #6c757d;
+      color: #fff;
+      box-shadow: 0 4px 0 #454d55;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Всплывающая плашка реакции */
+    .feedback {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      z-index: 999;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 1.15rem;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+      transition: transform .25s ease;
+      pointer-events: none;
+    }
+    .feedback.show { transform: translateX(-50%) translateY(0); }
+    .feedback.bravo { background: linear-gradient(135deg, #1b7f3b, #06d6a0); border: 2px solid #fff; }
+    .feedback.oups { background: linear-gradient(135deg, #d62828, #f77f00); border: 2px solid #fff; }
+
+    /* Упр. 1: пары */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-card {
+      background: #fff;
+      border: 3px solid #d9d9d9;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s;
+      user-select: none;
+    }
+    .match-card.emoji { font-size: 2rem; padding: 6px; }
+    .match-card.selected { border-color: var(--gold); background: #fff3cd; transform: scale(1.03); }
+    .match-card.correct { border-color: #1b7f3b; background: #d8f3dc; cursor: default; opacity: .85; }
+    .match-card.wrong { border-color: #d62828; background: #ffdde1; animation: shake .3s; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Упр. 2: колесо */
+    .wheel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .wheel-wrapper {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 10px auto;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid var(--red);
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,.5));
+      z-index: 5;
+    }
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 8px solid var(--gold);
+      box-shadow: 0 10px 25px rgba(0,0,0,.45);
+      position: relative;
+      transition: transform 3s cubic-bezier(.17,.67,.16,1);
+      /* 7 секторов по 51.428deg, старт с -25.714deg чтобы сектор 0 был ровно под верхней стрелкой при 0deg */
+      background: conic-gradient(
+        from -25.714deg,
+        #d62828 0deg 51.428deg,
+        #1b7f3b 51.428deg 102.856deg,
+        #f4b942 102.856deg 154.284deg,
+        #2a9d8f 154.284deg 205.712deg,
+        #e76f51 205.712deg 257.14deg,
+        #8338ec 257.14deg 308.568deg,
+        #ff006e 308.568deg 360deg
+      );
+    }
+    .wheel-sector-emoji {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: 2rem;
+      pointer-events: none;
+      transform-origin: 0 0;
+    }
+
+    .spin-result {
+      font-size: 4rem;
+      text-align: center;
+      margin: 6px 0;
+      min-height: 70px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .option-btn {
+      background: #fff;
+      border: 3px solid #ccc;
+      padding: 14px;
+      font-size: 1.05rem;
+      color: var(--dark);
+    }
+    .option-btn:hover { border-color: var(--gold); background: #fff8e1; }
+    .option-btn.correct { border-color: #1b7f3b; background: #d8f3dc; }
+    .option-btn.wrong { border-color: #d62828; background: #ffdde1; }
+
+    /* Упр. 3: буквы */
+    .word-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #e6e6e6;
+    }
+    .word-hint {
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: bold;
+      min-width: 150px;
+    }
+    .word-row input { max-width: 220px; }
+    .mark { font-size: 1.3rem; font-weight: bold; min-width: 24px; text-align: center; }
+    .mark.ok { color: #1b7f3b; }
+    .mark.bad { color: #d62828; }
+
+    /* Упр. 4: артикли */
+    .article-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 2px solid #e6e6e6;
+    }
+    .article-row .noun { font-size: 1.15rem; font-weight: bold; }
+    .article-btns { display: flex; gap: 8px; }
+    .art-btn {
+      min-width: 70px;
+      background: #f1f1f1;
+      border: 2px solid #bbb;
+      color: #222;
+    }
+    .art-btn.selected.ok { background: #d8f3dc; border-color: #1b7f3b; }
+    .art-btn.selected.bad { background: #ffdde1; border-color: #d62828; }
+
+    /* Упр. 5: загадки */
+    .riddle-text {
+      font-size: 1.25rem;
+      font-weight: bold;
+      background: #fff3cd;
+      border-left: 6px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Упр. 6: порядок слов */
+    .sentence-builder {
+      min-height: 64px;
+      background: #fff;
+      border: 3px dashed #bbb;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .word-token {
+      background: var(--gold);
+      color: #2b1a00;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      border: 2px solid #b97e00;
+    }
+    .bank { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bank .word-token { background: #e9f5ee; border-color: #1b7f3b; color: #0f5e2a; }
+
+    /* Упр. 7: текст */
+    .text-passage {
+      font-size: 1.12rem;
+      line-height: 2.2;
+      background: #fff;
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px solid #e6e6e6;
+    }
+    .text-passage select {
+      font-size: 1rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--green);
+      background: #f6fff9;
+      font-weight: bold;
+    }
+    .text-passage select.bad { border-color: var(--red); background: #fff0f0; }
+    .text-passage select.ok { border-color: #1b7f3b; background: #e6ffed; }
+
+    /* Результаты */
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: var(--red);
+      text-align: center;
+      margin: 10px 0;
+    }
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .result-table th, .result-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: .95rem;
+    }
+    .result-table th { background: #1b7f3b; color: #fff; }
+
+    @media (max-width: 600px) {
+      .match-grid { grid-template-columns: 1fr; }
+      header.top h1 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="garland" id="garland"></div>
+
+  <div class="container">
+    <header class="top">
+      <h1>🎄 Le Nouvel An en français</h1>
+      <div class="header-info" id="headerInfo" style="display:none;">
+        <span class="badge" id="playerBadge"></span>
+        <span id="exerciseBadge">Exercice 1 sur 7</span>
+        <span class="badge" id="scoreBadge">⭐ 0</span>
+      </div>
+      <div class="progress-wrap" id="progressWrap" style="display:none;">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </header>
+
+    <div id="feedback" class="feedback"></div>
+
+    <!-- ЭКРАН 1: СТАРТ -->
+    <section id="screenStart" class="panel">
+      <h2>Bienvenue ! 🎅</h2>
+      <p class="hint-text">
+        Écris ton prénom et fais les 7 exercices sur le vocabulaire du Nouvel An :
+        <strong>Le Nouvel An, Le Père Noël, Le sapin, Les cadeaux, Les guirlandes, Les boules, Le réveillon</strong>.
+      </p>
+      <label for="nameInput"><strong>Entre ton prénom :</strong></label>
+      <input type="text" id="nameInput" placeholder="Ton prénom..." maxlength="30" />
+      <div class="btn-row">
+        <button class="btn-primary" id="startBtn" disabled>Commencer ➔</button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 2: ИГРА -->
+    <section id="screenGame" class="panel" style="display:none;">
+      <div id="exerciseContent"></div>
+      <div class="btn-row" id="exerciseControls"></div>
+    </section>
+
+    <!-- ЭКРАН 3: РЕЗУЛЬТАТЫ -->
+    <section id="screenResults" class="panel" style="display:none;">
+      <h2 id="resultsTitle">Félicitations ! 🎉</h2>
+      <div class="score-big" id="scoreBig"></div>
+      <p id="resultsSummary" class="hint-text"></p>
+      <table class="result-table" id="resultTable"></table>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="restartGame()">Recommencer 🔄</button>
+        <a id="mailtoFallback" class="btn-gold" style="text-decoration:none; display:inline-block; padding:12px 20px;" href="#">Envoyer par e-mail ✉️</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ============================================================
+       ДАННЫЕ ЛЕКСИКИ (7 слов)
+    ============================================================ */
+    const VOCAB = [
+      { id: 'nouvel_an',  word: 'Le Nouvel An',  emoji: '🎆', article: 'le',  noArticle: 'Nouvel An' },
+      { id: 'pere_noel',  word: 'Le Père Noël',  emoji: '🎅', article: 'le',  noArticle: 'Père Noël' },
+      { id: 'sapin',      word: 'Le sapin',      emoji: '🎄', article: 'le',  noArticle: 'sapin' },
+      { id: 'cadeaux',    word: 'Les cadeaux',   emoji: '🎁', article: 'les', noArticle: 'cadeaux' },
+      { id: 'guirlandes', word: 'Les guirlandes',emoji: '💡', article: 'les', noArticle: 'guirlandes' },
+      { id: 'boules',     word: 'Les boules',    emoji: '🔴', article: 'les', noArticle: 'boules' },
+      { id: 'reveillon',  word: 'Le réveillon',  emoji: '🍽️', article: 'le',  noArticle: 'réveillon' }
+    ];
+
+    /* ============================================================
+       ГЛОБАЛЬНОЕ СОСТОЯНИЕ
+    ============================================================ */
+    let state = {
+      playerName: '',
+      startTime: 0,
+      currentEx: 1, // 1..7
+      results: {},  // exNum -> { status: 'done'|'passed', correct, total, details }
+      score: 0
+    };
+
+    /* ============================================================
+       СНЕГ И ГИРЛЯНДА
+    ============================================================ */
+    function initSnow() {
+      const flakes = ['❄', '❅', '❆'];
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement('div');
+        s.className = 'snowflake';
+        s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.fontSize = (10 + Math.random() * 18) + 'px';
+        s.style.animationDuration = (6 + Math.random() * 10) + 's';
+        s.style.animationDelay = (-Math.random() * 10) + 's';
+        document.body.appendChild(s);
+      }
+    }
+    function initGarland() {
+      const g = document.getElementById('garland');
+      for (let i = 0; i < 28; i++) {
+        const b = document.createElement('div');
+        b.className = 'bulb';
+        g.appendChild(b);
+      }
+    }
+
+    /* ============================================================
+       ВСПЛЫВАЮЩАЯ РЕАКЦИЯ (без озвучки и кота)
+    ============================================================ */
+    let feedbackTimer = null;
+    function showFeedback(ok) {
+      const el = document.getElementById('feedback');
+      el.textContent = ok ? 'Bravo ! 🎉' : 'Oups, essaie encore ! ❌';
+      el.className = 'feedback ' + (ok ? 'bravo' : 'oups') + ' show';
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 1400);
+    }
+
+    /* ============================================================
+       УТИЛИТЫ НОРМАЛИЗАЦИИ
+    ============================================================ */
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,!?;:'"’]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* ============================================================
+       СТАРТ ИГРЫ
+    ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      initSnow();
+      initGarland();
+
+      const nameInput = document.getElementById('nameInput');
+      const startBtn = document.getElementById('startBtn');
+
+      nameInput.addEventListener('input', () => {
+        startBtn.disabled = nameInput.value.trim().length === 0;
+      });
+
+      startBtn.addEventListener('click', () => {
+        state.playerName = nameInput.value.trim();
+        state.startTime = Date.now();
+        state.currentEx = 1;
+        state.results = {};
+        state.score = 0;
+
+        document.getElementById('screenStart').style.display = 'none';
+        document.getElementById('screenGame').style.display = 'block';
+        document.getElementById('headerInfo').style.display = 'flex';
+        document.getElementById('progressWrap').style.display = 'block';
+        document.getElementById('playerBadge').textContent = '👤 ' + state.playerName;
+
+        renderExercise();
+      });
+    });
+
+    /* ============================================================
+       ОБНОВЛЕНИЕ ШАПКИ
+    ============================================================ */
+    function updateHeader() {
+      document.getElementById('exerciseBadge').textContent = `Exercice ${state.currentEx} sur 7`;
+      document.getElementById('scoreBadge').textContent = `⭐ ${state.score}`;
+      const pct = ((state.currentEx - 1) / 7) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    /* ============================================================
+       УПРАВЛЕНИЕ УПРАЖНЕНИЯМИ
+    ============================================================ */
+    function renderExercise() {
+      updateHeader();
+      const content = document.getElementById('exerciseContent');
+      const controls = document.getElementById('exerciseControls');
+      content.innerHTML = '';
+      controls.innerHTML = '';
+
+      // Кнопка Passer всегда
+      const skipBtn = document.createElement('button');
+      skipBtn.className = 'btn-skip';
+      skipBtn.textContent = 'Passer ➔';
+      skipBtn.onclick = () => skipExercise();
+      controls.appendChild(skipBtn);
+
+      switch (state.currentEx) {
+        case 1: renderEx1(content, controls); break;
+        case 2: renderEx2(content, controls); break;
+        case 3: renderEx3(content, controls); break;
+        case 4: renderEx4(content, controls); break;
+        case 5: renderEx5(content, controls); break;
+        case 6: renderEx6(content, controls); break;
+        case 7: renderEx7(content, controls); break;
+      }
+    }
+
+    function skipExercise() {
+      state.results[state.currentEx] = {
+        status: 'passed',
+        correct: 0,
+        total: getExerciseTotal(state.currentEx),
+        details: ['Passé']
+      };
+      nextExercise();
+    }
+
+    function completeExercise(exNum, correct, total, details) {
+      state.results[exNum] = { status: 'done', correct, total, details };
+      state.score += correct;
+      nextExercise();
+    }
+
+    function nextExercise() {
+      if (state.currentEx < 7) {
+        state.currentEx++;
+        renderExercise();
+      } else {
+        finishGame();
+      }
+    }
+
+    function getExerciseTotal(exNum) {
+      return { 1: 7, 2: 7, 3: 7, 4: 7, 5: 7, 6: 4, 7: 7 }[exNum];
+    }
+
+    /* ============================================================
+       УПРАЖНЕНИЕ 1: ASSOCIE LES PAIRES
+    ============================================================ */
+    function renderEx1(content, controls) {
+      content.innerHTML = `
+        <h2>Exercice 1 : Associe les paires</h2>
+        <p class="hint-text">Clique sur une image, puis sur le mot correspondant.</p>
+        <div class="match-grid">
+          <div class="match-col" id="colEmoji"></div>
+          <div class="match-col" id="colWord"></div>
+        </div>
+      `;
+
+      const colEmoji = document.getElementById('colEmoji');
+      const colWord = document.getElementById('colWord');
+      const shuffledEmoji = shuffle(VOCAB);
+      const shuffledWord = shuffle(VOCAB);
+
+      shuffledEmoji.forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'match-card emoji';
+        d.dataset.id = item.id;
+        d.textContent = item.emoji;
+        colEmoji.appendChild(d);
+      });
+
+      shuffledWord.forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'match-card word';
+        d.dataset.id = item.id;
+        d.textContent = item.word;
+        colWord.appendChild(d);
+      });
+
+      let selectedEmoji = null;
+      let selectedWord = null;
+      let matched = 0;
+
+      function clearSelection() {
+        if (selectedEmoji) selectedEmoji.classList.remove('selected');
+        if (selectedWord) selectedWord.classList.remove('selected');
+        selectedEmoji = null;
+        selectedWord = null;
+      }
+
+      function tryMatch() {
+        if (!selectedEmoji || !selectedWord) return;
+        if (selectedEmoji.dataset.id === selectedWord.dataset.id) {
+          selectedEmoji.classList.remove('selected');
+          selectedWord.classList.remove('selected');
+          selectedEmoji.classList.add('correct');
+          selectedWord.classList.add('correct');
+          matched++;
+          showFeedback(true);
+          selectedEmoji = null;
+          selectedWord = null;
+          if (matched === 7) {
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn-primary';
+            nextBtn.textContent = 'Suivant ➔';
+            nextBtn.onclick = () => completeExercise(1, 7, 7, ['Toutes les paires trouvées']);
+            controls.appendChild(nextBtn);
+          }
+        } else {
+          const e = selectedEmoji, w = selectedWord;
+          e.classList.remove('selected');
+          w.classList.remove('selected');
+          e.classList.add('wrong');
+          w.classList.add('wrong');
+          showFeedback(false);
+          setTimeout(() => {
+            e.classList.remove('wrong');
+            w.classList.remove('wrong');
+          }, 450);
+          selectedEmoji = null;
+          selectedWord = null;
+        }
+      }
+
+      colEmoji.querySelectorAll('.match-card').forEach(card => {
+        card.onclick = () => {
+          if (card.classList.contains('correct')) return;
+          if (selectedEmoji) selectedEmoji.classList.remove('selected');
+          selectedEmoji = card;
+          card.classList.add('selected');
+          tryMatch();
+        };
+      });
+
+      colWord.querySelectorAll('.match-card').forEach(card => {
+        card.onclick = () => {
+          if (card.classList.contains('correct')) return;
+          if (selectedWord) selectedWord.classList.remove('selected');
+          selectedWord = card;
+          card.classList.add('selected');
+          tryMatch();
+        };
+      });
+    }
+
+    /* ============================================================
+       УПРАЖНЕНИЕ 2: LA ROUE DE LA FORTUNE
+    ============================================================ */
+    function renderEx2(content, controls) {
+      const sectorAngle = 360 / 7;
+      content.innerHTML = `
+        <h2>Exercice 2 : La roue de la fortune</h2>
+        <p class="hint-text">Tourne la roue et choisis le bon mot pour l'image !</p>
+        <div class="wheel-area">
+          <div class="wheel-wrapper">
+            <div class="wheel-pointer"></div>
+            <div class="wheel" id="fortuneWheel"></div>
+          </div>
+          <button class="btn-gold" id="spinBtn">Tourner ! 🎡</button>
+          <div class="spin-result" id="spinResult">❓</div>
+          <div id="wheelOptions" class="options-grid" style="width:100%;"></div>
+        </div>
+      `;
+
+      // Раскладываем эмодзи по секторам
+      const wheel = document.getElementById('fortuneWheel');
+      VOCAB.forEach((item, i) => {
+        const span = document.createElement('span');
+        span.className = 'wheel-sector-emoji';
+        const angle = i * sectorAngle;
+        // Ставим по центру сектора на радиус ~90px
+        span.style.transform = `rotate(${angle}deg) translate(-50%, -50%) translateY(-92px) rotate(-${angle}deg)`;
+        span.textContent = item.emoji;
+        wheel.appendChild(span);
+      });
+
+      let currentRotation = 0;
+      let round = 0;
+      let correctCount = 0;
+      const totalRounds = 7;
+      const order = shuffle(VOCAB);
+
+      const spinBtn = document.getElementById('spinBtn');
+      const spinResult = document.getElementById('spinResult');
+      const wheelOptions = document.getElementById('wheelOptions');
+
+      spinBtn.onclick = () => {
+        if (round >= totalRounds) return;
+        spinBtn.disabled = true;
+        wheelOptions.innerHTML = '';
+        spinResult.textContent = '...';
+
+        const targetItem = order[round];
+        const targetIndex = VOCAB.findIndex(v => v.id === targetItem.id);
+
+        // Вычисляем поворот: несколько полных оборотов + нужный сектор под верхнюю стрелку
+        const extraTurns = 4 + Math.floor(Math.random() * 3);
+        // Сектор 0 уже под стрелкой при 0deg; чтобы сектор targetIndex оказался сверху, крутим против часовой на targetIndex*sectorAngle (или по часовой 360 - ...)
+        const currentMod = ((currentRotation % 360) + 360) % 360;
+        let delta = (360 - (targetIndex * sectorAngle)) - currentMod;
+        if (delta < 0) delta += 360;
+        currentRotation += extraTurns * 360 + delta;
+        wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+        setTimeout(() => {
+          spinResult.textContent = targetItem.emoji;
+          renderWheelOptions(targetItem);
+        }, 3100);
+      };
+
+      function renderWheelOptions(targetItem) {
+        const distractors = shuffle(VOCAB.filter(v => v.id !== targetItem.id)).slice(0, 3);
+        const options = shuffle([targetItem, ...distractors]);
+
+        wheelOptions.innerHTML = '';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = opt.word;
+          btn.onclick = () => {
+            if (btn.disabled) return;
+            if (opt.id === targetItem.id) {
+              btn.classList.add('correct');
+              showFeedback(true);
+              correctCount++;
+              round++;
+              disableAllOptions();
+              if (round >= totalRounds) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'btn-primary';
+                nextBtn.textContent = 'Suivant ➔';
+                nextBtn.onclick = () => completeExercise(2, correctCount, totalRounds, [`${correctCount}/${totalRounds} bonnes réponses`]);
+                controls.appendChild(nextBtn);
+              } else {
+                spinBtn.disabled = false;
+                spinResult.textContent = '🎡';
+                wheelOptions.innerHTML = '';
+              }
+            } else {
+              btn.classList.add('wrong');
+              showFeedback(false);
+              btn.disabled = true;
+            }
+          };
+          wheelOptions.appendChild(btn);
+        });
+      }
+
+      function disableAllOptions() {
+        wheelOptions.querySelectorAll('button').forEach(b => b.disabled = true);
+      }
+    }
+
+    /* ============================================================
+       УПРАЖНЕНИЕ 3: COMPLÈTE LES MOTS
+    ============================================================ */
+    function renderEx3(content, controls) {
+      const items = [
+        { hint: 'L_ N_uv_l An', answer: 'Le Nouvel An' },
+        { hint: 'Le P_èr_ N_ël', answer: 'Le Père Noël' },
+        { hint: 'Le s_p_n', answer: 'Le sapin' },
+        { hint: 'Les c_de_ux', answer: 'Les cadeaux' },
+        { hint: 'Les g_irl_ndes', answer: 'Les guirlandes' },
+        { hint: 'Les b_ul_s', answer: 'Les boules' },
+        { hint: 'Le r_v_ill_n', answer: 'Le réveillon' }
+      ];
+
+      content.innerHTML = `
+        <h2>Exercice 3 : Complète les mots</h2>
+        <p class="hint-text">Écris le mot complet (avec ou sans accents).</p>
+        <div id="wordsList"></div>
+        <div class="btn-row">
+          <button class="btn-primary" id="checkWordsBtn">Vérifier</button>
+        </div>
+      `;
+
+      const list = document.getElementById('wordsList');
+      items.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'word-row';
+        row.innerHTML = `
+          <span class="word-hint">${it.hint}</span>
+          <input type="text" id="wordInp_${idx}" placeholder="Ton mot..." />
+          <span class="mark" id="wordMark_${idx}"></span>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById('checkWordsBtn').onclick = () => {
+        let correct = 0;
+        const details = [];
+        items.forEach((it, idx) => {
+          const val = document.getElementById('wordInp_' + idx).value;
+          const mark = document.getElementById('wordMark_' + idx);
+          const nVal = normalize(val);
+          const nAns = normalize(it.answer);
+          const nNoArt = normalize(it.answer.replace(/^(Le|Les)\s+/i, ''));
+          const ok = nVal === nAns || nVal === nNoArt;
+          if (ok) {
+            correct++;
+            mark.textContent = '✅';
+            mark.className = 'mark ok';
+          } else {
+            mark.textContent = '❌';
+            mark.className = 'mark bad';
+            details.push(`${it.hint} → ${it.answer}`);
+          }
+        });
+        showFeedback(correct >= 5);
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn-primary';
+        nextBtn.textContent = 'Suivant ➔';
+        nextBtn.onclick = () => completeExercise(3, correct, items.length, details);
+        controls.appendChild(nextBtn);
+        document.getElementById('checkWordsBtn').disabled = true;
+      };
+    }
+
+    /* ============================================================
+       УПРАЖНЕНИЕ 4: CHOISIS LE BON ARTICLE (LE / LES)
+    ============================================================ */
+    function renderEx4(content, controls) {
+      content.innerHTML = `
+        <h2>Exercice 4 : Choisis le bon article (le / les)</h2>
+        <p class="hint-text">Choisis l'article correct pour chaque mot.</p>
+        <div id="articlesList"></div>
+        <div class="btn-row">
+          <button class="btn-primary" id="checkArticlesBtn">Vérifier</button>
+        </div>
+      `;
+
+      const list = document.getElementById('articlesList');
+      VOCAB.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'article-row';
+        row.innerHTML = `
+          <span class="noun">${item.noArticle}</span>
+          <div class="article-btns">
+            <button class="art-btn" data-ex="${idx}" data-val="le">le</button>
+            <button class="art-btn" data-ex="${idx}" data-val="les">les</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      const chosen = {};
+
+      list.querySelectorAll('.art-btn').forEach(btn => {
+        btn.onclick = () => {
+          const idx = btn.dataset.ex;
+          const val = btn.dataset.val;
+          const siblings = list.querySelectorAll(`.art-btn[data-ex="${idx}"]`);
+          siblings.forEach(s => s.classList.remove('selected', 'ok', 'bad'));
+          btn.classList.add('selected');
+          chosen[idx] = val;
+          const expected = VOCAB[idx].article;
+          if (val === expected) {
+            btn.classList.add('ok');
+            showFeedback(true);
+          } else {
+            btn.classList.add('bad');
+            showFeedback(false);
+          }
+        };
+      });
+
+      document.getElementById('checkArticlesBtn').onclick = () => {
+        let correct = 0;
+        const details = [];
+        VOCAB.forEach((item, idx) => {
+          if (chosen[idx] === item.article) {
+            correct++;
+          } else {
+            details.push(`${item.noArticle} → ${item.word}`);
+          }
+        });
+        showFeedback(correct >= 5);
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn-primary';
+        nextBtn.textContent = 'Suivant ➔';
+        nextBtn.onclick = () => completeExercise(4, correct, VOCAB.length, details);
+        controls.appendChild(nextBtn);
+        document.getElementById('checkArticlesBtn').disabled = true;
+      };
+    }
+
+    /* ============================================================
+       УПРАЖНЕНИЕ 5: DEVINE (ЗАГАДКИ)
+    ============================================================ */
+    function renderEx5(content, controls) {
+      const riddles = [
+        { text: 'Il est rouge et blanc. Il apporte les cadeaux. Qui est-ce ?', answerId: 'pere_noel' },
+        { text: "C'est vert. On le décore pour Noël. Qu'est-ce que c'est ?", answerId: 'sapin' },
+        { text: "C'est le 31 décembre. On mange beaucoup le soir. Qu'est-ce que c'est ?", answerId: 'reveillon' },
+        { text: "On les accroche sur le sapin. Elles brillent. Qu'est-ce que c'est ?", answerId: 'guirlandes' },
+        { text: "Ce sont de petites choses rondes pour décorer le sapin. Qu'est-ce que c'est ?", answerId: 'boules' },
+        { text: "On les donne et on les ouvre. Qu'est-ce que c'est ?", answerId: 'cadeaux' },
+        { text: "C'est le 1er janvier. On dit « Bonne année ! ». Qu'est-ce que c'est ?", answerId: 'nouvel_an' }
+      ];
+
+      let current = 0;
+      let correctCount = 0;
+      const details = [];
+
+      function renderRiddle() {
+        content.innerHTML = `
+          <h2>Exercice 5 : Qui est-ce ? / Qu'est-ce que c'est ?</h2>
+          <p class="hint-text">Question ${current + 1} sur ${riddles.length}</p>
+          <div class="riddle-text">${riddles[current].text}</div>
+          <div class="options-grid" id="riddleOptions"></div>
+        `;
+
+        const r = riddles[current];
+        const target = VOCAB.find(v => v.id === r.answerId);
+        const distractors = shuffle(VOCAB.filter(v => v.id !== r.answerId)).slice(0, 3);
+        const options = shuffle([target, ...distractors]);
+
+        const box = document.getElementById('riddleOptions');
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.innerHTML = `<span style="font-size:1.5rem">${opt.emoji}</span><br>${opt.word}`;
+          btn.onclick = () => {
+            if (btn.disabled) return;
+            if (opt.id === r.answerId) {
+              btn.classList.add('correct');
+              showFeedback(true);
+              correctCount++;
+              current++;
+              setTimeout(() => {
+                if (current < riddles.length) {
+                  renderRiddle();
+                } else {
+                  content.innerHTML = `<h2>Exercice 5 terminé ! 🎉</h2><p>Tu as trouvé ${correctCount} / ${riddles.length} réponses.</p>`;
+                  const nextBtn = document.createElement('button');
+                  nextBtn.className = 'btn-primary';
+                  nextBtn.textContent = 'Suivant ➔';
+                  nextBtn.onclick = () => completeExercise(5, correctCount, riddles.length, details);
+                  controls.appendChild(nextBtn);
+                }
+              }, 500);
+            } else {
+              btn.classList.add('wrong');
+              btn.disabled = true;
+              showFeedback(false);
+              details.push(`« ${r.text} » → ${target.word}`);
+            }
+          };
+          box.appendChild(btn);
+        });
+      }
+
+      renderRiddle();
+    }
+
+    /* ============================================================
+       УПРАЖНЕНИЕ 6: REMETS LES MOTS DANS L'ORDRE
+    ============================================================ */
+    function renderEx6(content, controls) {
+      const sentences = [
+        { tokens: ['apporte', 'Le Père Noël', 'les cadeaux'], answer: 'Le Père Noël apporte les cadeaux' },
+        { tokens: ['le sapin', 'On décore', 'avec des boules'], answer: 'On décore le sapin avec des boules' },
+        { tokens: ['pour', 'Le réveillon', 'le Nouvel An', "c'est"], answer: "Le réveillon c'est pour le Nouvel An" },
+        { tokens: ['brillent', 'Les guirlandes', 'sur le sapin'], answer: 'Les guirlandes brillent sur le sapin' }
+      ];
+
+      let current = 0;
+      let correctCount = 0;
+      const details = [];
+
+      function renderSentence() {
+        const s = sentences[current];
+        const shuffled = shuffle(s.tokens);
+
+        content.innerHTML = `
+          <h2>Exercice 6 : Remets les mots dans l'ordre</h2>
+          <p class="hint-text">Phrase ${current + 1} sur ${sentences.length}. Clique sur les mots dans le bon ordre.</p>
+          <div class="sentence-builder" id="builder"></div>
+          <div class="bank" id="bank"></div>
+          <div class="btn-row">
+            <button class="btn-primary" id="checkSentenceBtn">Vérifier</button>
+          </div>
+        `;
+
+        const builder = document.getElementById('builder');
+        const bank = document.getElementById('bank');
+
+        shuffled.forEach(tok => {
+          const el = document.createElement('div');
+          el.className = 'word-token';
+          el.textContent = tok;
+          el.onclick = () => {
+            if (el.parentElement === bank) {
+              builder.appendChild(el);
+            } else {
+              bank.appendChild(el);
+            }
+          };
+          bank.appendChild(el);
+        });
+
+        document.getElementById('checkSentenceBtn').onclick = () => {
+          const builtTokens = Array.from(builder.children).map(c => c.textContent);
+          const builtStr = normalize(builtTokens.join(' '));
+          const targetStr = normalize(s.answer);
+
+          if (builtStr === targetStr) {
+            showFeedback(true);
+            correctCount++;
+            current++;
+            if (current < sentences.length) {
+              setTimeout(renderSentence, 600);
+            } else {
+              content.innerHTML = `<h2>Exercice 6 terminé ! 🎉</h2><p>${correctCount} / ${sentences.length} phrases correctes.</p>`;
+              const nextBtn = document.createElement('button');
+              nextBtn.className = 'btn-primary';
+              nextBtn.textContent = 'Suivant ➔';
+              nextBtn.onclick = () => completeExercise(6, correctCount, sentences.length, details);
+              controls.appendChild(nextBtn);
+            }
+          } else {
+            showFeedback(false);
+            details.push(`Phrase correcte : ${s.answer}.`);
+          }
+        };
+      }
+
+      renderSentence();
+    }
+
+    /* ============================================================
+       УПРАЖНЕНИЕ 7: COMPLÈTE LE TEXTE
+    ============================================================ */
+    function renderEx7(content, controls) {
+      const answers = [
+        'Le Nouvel An',
+        'Le sapin',
+        'Les boules',
+        'Les guirlandes',
+        'Les cadeaux',
+        'Le réveillon',
+        'Le Père Noël'
+      ];
+      const bank = shuffle(answers);
+
+      content.innerHTML = `
+        <h2>Exercice 7 : Complète le texte</h2>
+        <p class="hint-text">Choisis le bon mot dans chaque liste.</p>
+        <div class="text-passage">
+          C'est bientôt Noël et le
+          <select id="sel0"></select>.
+          Dans la maison, il y a un beau
+          <select id="sel1"></select>.
+          On le décore avec des
+          <select id="sel2"></select> rondes et des
+          <select id="sel3"></select> qui brillent.
+          Sous le sapin, il y a beaucoup de
+          <select id="sel4"></select> pour la famille.
+          Le soir du 31 décembre, on fait un grand
+          <select id="sel5"></select>.
+          Et bien sûr,
+          <select id="sel6"></select> est là pour offrir des surprises !
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" id="checkTextBtn">Vérifier</button>
+        </div>
+      `;
+
+      for (let i = 0; i < 7; i++) {
+        const sel = document.getElementById('sel' + i);
+        const optEmpty = document.createElement('option');
+        optEmpty.value = '';
+        optEmpty.textContent = '---';
+        sel.appendChild(optEmpty);
+
+        bank.forEach(b => {
+          const o = document.createElement('option');
+          o.value = b;
+          o.textContent = b;
+          sel.appendChild(o);
+        });
+      }
+
+      document.getElementById('checkTextBtn').onclick = () => {
+        let correct = 0;
+        const details = [];
+        for (let i = 0; i < 7; i++) {
+          const sel = document.getElementById('sel' + i);
+          sel.classList.remove('ok', 'bad');
+          if (sel.value === answers[i]) {
+            correct++;
+            sel.classList.add('ok');
+          } else {
+            sel.classList.add('bad');
+            details.push(`Trou ${i + 1} : ${answers[i]}`);
+          }
+        }
+        showFeedback(correct >= 5);
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn-primary';
+        nextBtn.textContent = 'Terminer ➔';
+        nextBtn.onclick = () => completeExercise(7, correct, 7, details);
+        controls.appendChild(nextBtn);
+        document.getElementById('checkTextBtn').disabled = true;
+      };
+    }
+
+    /* ============================================================
+       ФИНАЛ И ОТПРАВКА НА ПОЧТУ
+    ============================================================ */
+    function finishGame() {
+      updateHeader();
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('screenGame').style.display = 'none';
+      document.getElementById('screenResults').style.display = 'block';
+
+      const exNames = {
+        1: 'Associe les paires',
+        2: 'La roue de la fortune',
+        3: 'Complète les mots',
+        4: 'Choisis le bon article (le / les)',
+        5: 'Qui est-ce ? / Qu\'est-ce que c\'est ?',
+        6: 'Remets les mots dans l\'ordre',
+        7: 'Complète le texte'
+      };
+
+      let totalCorrect = 0;
+      let totalPossible = 46; // 7+7+7+7+7+4+7
+      for (let i = 1; i <= 7; i++) {
+        const r = state.results[i] || { status: 'passed', correct: 0, total: getExerciseTotal(i), details: [] };
+        totalCorrect += r.correct;
+      }
+      const percent = Math.round((totalCorrect / totalPossible) * 100);
+      const elapsedSec = Math.round((Date.now() - state.startTime) / 1000);
+
+      document.getElementById('resultsTitle').textContent = `Félicitations, ${state.playerName} ! 🎉`;
+      document.getElementById('scoreBig').textContent = `⭐ ${totalCorrect} / ${totalPossible} (${percent}%)`;
+      document.getElementById('resultsSummary').textContent =
+        percent >= 80
+          ? `Bravo ! Tu connais très bien le vocabulaire du Nouvel An ! Temps : ${elapsedSec} s.`
+          : `Oups, essaie encore ! Tu peux améliorer ton score. Temps : ${elapsedSec} s.`;
+
+      // Таблица результатов
+      const table = document.getElementById('resultTable');
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>Exercice</th>
+            <th>Statut</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+      const tbody = table.querySelector('tbody');
+      let detailsText = '';
+
+      for (let i = 1; i <= 7; i++) {
+        const r = state.results[i] || { status: 'passed', correct: 0, total: getExerciseTotal(i), details: [] };
+        const statusTxt = r.status === 'passed' ? 'Passé' : 'Terminé';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i}. ${exNames[i]}</td>
+          <td>${statusTxt}</td>
+          <td>${r.correct} / ${r.total}</td>
+        `;
+        tbody.appendChild(tr);
+
+        if (r.details && r.details.length > 0) {
+          detailsText += `\nExercice ${i} (${exNames[i]}):\n- ${r.details.join('\n- ')}`;
+        }
+      }
+
+      // Отправка на почту
+      const report = {
+        _subject: `Résultats du jeu Le Nouvel An - ${state.playerName}`,
+        Prénom: state.playerName,
+        Date: new Date().toLocaleString('fr-FR'),
+        Score: `${totalCorrect} / ${totalPossible} (${percent}%)`,
+        Temps: `${elapsedSec} secondes`,
+        Détails: detailsText || 'Aucune erreur particulière.'
+      };
+
+      sendReport(report, totalCorrect, totalPossible, percent, elapsedSec, detailsText);
+    }
+
+    function sendReport(report, totalCorrect, totalPossible, percent, elapsedSec, detailsText) {
+      const endpoint = 'https://formsubmit.co/ajax/nata.ilina.0100@list.ru';
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(report)
+      })
+      .then(res => res.json())
+      .then(() => {
+        console.log('Rapport envoyé.');
+      })
+      .catch(err => {
+        console.warn('Erreur d\'envoi AJAX, utilisation du fallback mailto.', err);
+      });
+
+      // Fallback mailto
+      const mailto = document.getElementById('mailtoFallback');
+      const body = encodeURIComponent(
+        `Prénom: ${state.playerName}\n` +
+        `Score: ${totalCorrect}/${totalPossible} (${percent}%)\n` +
+        `Temps: ${elapsedSec}s\n` +
+        `Détails:${detailsText || ' Aucune erreur.'}`
+      );
+      const subject = encodeURIComponent(`Résultats du jeu Le Nouvel An - ${state.playerName}`);
+      mailto.href = `mailto:nata.ilina.0100@list.ru?subject=${subject}&body=${body}`;
+    }
+
+    /* ============================================================
+       ПЕРЕЗАПУСК
+    ============================================================ */
+    function restartGame() {
+      state = {
+        playerName: '',
+        startTime: 0,
+        currentEx: 1,
+        results: {},
+        score: 0
+      };
+      document.getElementById('screenResults').style.display = 'none';
+      document.getElementById('screenGame').style.display = 'none';
+      document.getElementById('screenStart').style.display = 'block';
+      document.getElementById('headerInfo').style.display = 'none';
+      document.getElementById('progressWrap').style.display = 'none';
+      document.getElementById('nameInput').value = '';
+      document.getElementById('startBtn').disabled = true;
+    }
+  </script>
+</body>
+</html>
